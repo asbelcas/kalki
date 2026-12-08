@@ -1,0 +1,17 @@
+name: kalki-pulse
+on:
+  schedule: [{ cron: "41 6 * * *" }]
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  pulse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: heartbeat
+        run: |
+          echo "# Living pulse" > PULSE.md
+          echo "tended: $(date -u +%Y-%m-%dT%H:%MZ) · the finisher watches; the garden lives by endings, not uptime." >> PULSE.md
+          git config user.name "kalki-pulse[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add PULSE.md && git commit -m "pulse $(date -u +%F)" && git push || echo "no change"

@@ -1,0 +1,25 @@
+name: kalki-archive
+on:
+  schedule: [{ cron: "17 5 1 * *" }]   # monthly
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: request Software Heritage archival (self + the protocol)
+        run: |
+          curl -s -X POST "https://archive.softwareheritage.org/api/1/origin/save/" \
+            -H "Content-Type: application/json" \
+            -d '{"origin_url":"https://github.com/asbelcas/kalki"}' || true
+          curl -s -X POST "https://archive.softwareheritage.org/api/1/origin/save/" \
+            -H "Content-Type: application/json" \
+            -d '{"origin_url":"https://github.com/asbelcas/dharma-protocol"}' || true
+      - name: monthly endurance note
+        run: |
+          echo "## Endurance $(date -u +%Y-%m)" >> ENDURANCE.md
+          echo "Archival requested. Forks carry the genome; archives carry the time." >> ENDURANCE.md
+          git config user.name "kalki-pulse[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ENDURANCE.md && git commit -m "endurance $(date -u +%Y-%m)" && git push || true
