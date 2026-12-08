@@ -1,6 +1,7 @@
 name: kalki-archive
 on:
-  schedule: [{ cron: "17 5 1 * *" }]   # monthly
+  schedule: [{ cron: "17 5 1 * *" }]   # monthly (note: SWH on-demand save now requires auth; requests fire anyway —
+          # natural GitHub crawling archives public repos over time; a token upgrade is an operator gate)
   workflow_dispatch:
 permissions: { contents: write }
 jobs:
