@@ -1,2 +1,2 @@
 # Living pulse
-tended: 2026-12-11T23:52Z · the finisher watches; the garden lives by endings, not uptime.
+tended: 2026-12-12T22:40Z · the finisher watches; the garden lives by endings, not uptime.
